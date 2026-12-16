@@ -1,0 +1,39 @@
+name: Pages SEO Doctor
+description: Check that a GitHub Pages site's canonical tags, og:url, sitemap.xml and robots.txt agree with the host that actually serves it.
+author: Debit Is Left
+branding:
+  icon: search
+  color: blue
+
+inputs:
+  url:
+    description: Page URL to check (for example https://tools.example.com/).
+    required: true
+  sitemap:
+    description: Optional sitemap URL override. Defaults to the robots.txt Sitemap line, else <origin>/sitemap.xml.
+    required: false
+    default: ''
+  fail-on-error:
+    description: Set to true to exit with code 2 when any error-level finding exists.
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Check canonical, og:url, sitemap and robots.txt agreement
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_SITEMAP: ${{ inputs.sitemap }}
+        INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        args=(--url "$INPUT_URL")
+        if [ -n "$INPUT_SITEMAP" ]; then
+          args+=(--sitemap "$INPUT_SITEMAP")
+        fi
+        if [ "${INPUT_FAIL_ON_ERROR,,}" = "true" ]; then
+          args+=(--fail-on-error)
+        fi
+        node "$ACTION_PATH/cli.js" "${args[@]}"

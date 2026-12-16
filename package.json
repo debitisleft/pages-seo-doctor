@@ -1,0 +1,41 @@
+{
+  "name": "pages-seo-doctor",
+  "version": "0.1.0",
+  "description": "Check that a GitHub Pages site's canonical tags, og:url, sitemap.xml and robots.txt point at the host that actually serves it, not at an old redirecting host.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "pages-seo-doctor": "./cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/debitisleft/pages-seo-doctor.git"
+  },
+  "homepage": "https://github.com/debitisleft/pages-seo-doctor#readme",
+  "bugs": {
+    "url": "https://github.com/debitisleft/pages-seo-doctor/issues"
+  },
+  "keywords": [
+    "github-pages",
+    "seo",
+    "canonical",
+    "sitemap",
+    "robots-txt",
+    "github-action",
+    "devops"
+  ],
+  "files": [
+    "cli.js",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}
